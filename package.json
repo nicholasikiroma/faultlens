@@ -28,6 +28,7 @@
   },
   "scripts": {
     "contract:emit": "prisma contract emit",
+    "build:sdk": "npm --prefix packages/sdk run build",
     "dev:web": "npm --prefix apps/web run dev",
     "build:web": "npm --prefix apps/web run build",
     "typecheck": "tsc --noEmit",

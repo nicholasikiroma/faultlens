@@ -169,7 +169,7 @@ See [docs/local-install.md](docs/local-install.md) for seeded scenario details a
 
 ```ts
 import express from 'express';
-import { createFaultLensClient } from '#sdk'; // or '@faultlens/sdk'
+import { createFaultLensClient } from '@faultlens/sdk'; // or '#sdk' inside this monorepo
 
 const faultlens = createFaultLensClient({
   baseUrl: process.env.FAULTLENS_API_URL ?? 'http://127.0.0.1:3000',
@@ -306,6 +306,9 @@ All environment variables are documented in [`.env.example`](.env.example):
 # Typecheck backend & packages
 npm run typecheck
 
+# Build publishable SDK package (@faultlens/sdk)
+npm run build:sdk
+
 # Typecheck & build web workbench
 npm run build:web
 
@@ -319,5 +322,16 @@ npm test
 ```
 
 > **Note:** `npm test` runs with `--test-concurrency=1` because integration suites share a single PostgreSQL instance and reset fixtures between test files.
+
+### Publishing the SDK to npm
+
+[`packages/sdk`](packages/sdk/package.json) is packaged as `@faultlens/sdk` (zero third-party runtime dependencies). To inspect the tarball or publish:
+
+```sh
+npm pack ./packages/sdk --dry-run
+npm publish ./packages/sdk --access public
+```
+
+> Publishing under `@faultlens/sdk` requires owning the `@faultlens` npm organization; rename `"name"` in [`packages/sdk/package.json`](packages/sdk/package.json) if publishing under a personal scope or unscoped package name.
 
 For security invariants and vulnerability reporting, see [SECURITY.md](SECURITY.md). For contribution guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createServer, type Server, type IncomingMessage, type ServerResponse } from 'node:http';
 import { test, describe, it, type TestContext } from 'node:test';
-import { INGEST_SIGNATURE_HEADER, MAX_INGEST_BODY_BYTES } from '#domain';
+import { INGEST_SIGNATURE_HEADER, MAX_INGEST_BODY_BYTES } from '../../domain/src/ingest.ts';
 import { createSampleHost } from '../../../apps/sdk-example/src/server.ts';
 import { verify } from '../../../apps/api/src/ingest/verify.ts';
 import { validateEventSchema } from '../../../apps/api/src/ingest/schema.ts';
@@ -26,6 +26,8 @@ import {
   withFlightRecorderNodeHttp,
   flightRecorderExpressMiddleware,
   flightRecorderHonoMiddleware,
+  INGEST_SIGNATURE_HEADER as SDK_INGEST_SIGNATURE_HEADER,
+  MAX_INGEST_BODY_BYTES as SDK_MAX_INGEST_BODY_BYTES,
   type DeliveryResult,
   type FaultLensClientOptions,
 } from './index.ts';
@@ -75,6 +77,11 @@ describe('1. Core Configuration & Client Composition', () => {
     const enabled = clientFor('http://localhost');
     assert.ok(enabled.webhooks);
     assert.equal(typeof enabled.webhooks.capture, 'function');
+  });
+
+  test('SDK wire constants match domain constants', () => {
+    assert.equal(SDK_INGEST_SIGNATURE_HEADER, INGEST_SIGNATURE_HEADER);
+    assert.equal(SDK_MAX_INGEST_BODY_BYTES, MAX_INGEST_BODY_BYTES);
   });
 
   test('bad shared and webhook configuration is rejected without exposing credentials', () => {

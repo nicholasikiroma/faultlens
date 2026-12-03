@@ -21,6 +21,7 @@
     "prisma.config.ts"
   ],
   "exclude": [
-    "apps/web"
+    "apps/web",
+    "**/dist"
   ]
 }

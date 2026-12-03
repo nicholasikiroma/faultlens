@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
-import { INGEST_SIGNATURE_HEADER, MAX_INGEST_BODY_BYTES } from "#domain";
-import type { DeliveryResult, Transport } from "./transport.ts";
+import { INGEST_SIGNATURE_HEADER, MAX_INGEST_BODY_BYTES } from './constants.js';
+import type { DeliveryResult, Transport } from './transport.js';
 
 export interface WebhookOptions {
   /** Integration signing secret for webhook ingestion, not the provider's secret. */

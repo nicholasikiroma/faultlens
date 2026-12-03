@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { MAX_INGEST_BODY_BYTES } from '#domain';
+import { INGEST_SIGNATURE_HEADER, MAX_INGEST_BODY_BYTES } from './constants.js';
 import type {
   DiagnosisDecision,
   Episode,
@@ -92,6 +92,8 @@ export {
   sanitizeHeaders,
   createTransport,
   createWebhookCapture,
+  INGEST_SIGNATURE_HEADER,
+  MAX_INGEST_BODY_BYTES,
 };
 export type { Transport, TransportOptions, DeliveryResult, WebhookCapture, WebhookOptions };
 
